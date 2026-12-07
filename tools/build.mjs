@@ -54,7 +54,7 @@ const parts = {
     return `
           <article class="card card--row card--open">
             <span class="step-num">${i + 1}</span>
-            <h3>${esc(title)}</h3>
+            <h3>${p.repo ? `<a href="${esc(p.repo)}">${esc(title)}</a>` : esc(title)}</h3>
             <p>${esc(line)} <span class="muted">${esc(statusWord[p.status])}, ${ago(p.lastWorked)}.</span></p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:32px;--ay-sm:20px">

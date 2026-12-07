@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aris Kyriakopoulos: embedded C++ hobby projects from Athens</title>
+<title>Aris Kyriakopoulos: embedded C++ hobby projects</title>
 <meta name="description" content="An ESP32 component lab, an RC car that maps rooms and an indoor drone, built one after another, plus older Arduino, Unity and Flex/Bison projects, and a Docker home server.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aris Kyriakopoulos: embedded C++ hobby projects">
@@ -49,7 +49,6 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
-<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -57,7 +56,7 @@
      deal: hero centred, nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons pill,
      mark wordmark, ground sand, palette graphite-safety-orange (a near-black like a terminal, the orange kept
      for the live state and the one main button), type geist, radius sharp, effect grain-gradient (hero window)
-     moments: marquee-row (#work, the tools row), liquid-type (#ai, the statement)
+     moments: marquee-row (#work, the tools row)
      screens: hero 1, builds 1, work 2, homelab 1, ai 1, activity 1, closing 1
      Generated parts (gen:*) are written by tools/build.mjs from data/projects.json; never edit them by hand. -->
 
@@ -82,7 +81,7 @@
               <a href="#work">Compiler<span>Flex and Bison, in C</span></a>
               <a href="#work">Game<span>A Unity platformer</span></a>
             </div>
-            <a class="menu-card span-3 start-10" href="#ai">
+            <a class="menu-card span-3 start-10" href="https://github.com/ariskyr/ariskyr.github.io#guards">
               <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px">
                 <div class="ui ui-panel nav-term" aria-hidden="true"><span class="nt-cmd">$ node tools/leak-scan.mjs --all</span><span class="nt-ok">leak-scan: clean</span></div>
               </div></div></div>
@@ -149,7 +148,7 @@
       <div class="grid steps"><!-- gen:builds -->
           <article class="card card--row card--open">
             <span class="step-num">1</span>
-            <h3>Tests every part on an ESP32</h3>
+            <h3><a href="https://github.com/ariskyr/Small-Brother-Cam">Tests every part on an ESP32</a></h3>
             <p>One component at a time, each with its wiring written down. <span class="muted">Active, today.</span></p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:32px;--ay-sm:20px">
@@ -325,21 +324,13 @@
           <a class="link" href="https://github.com/ariskyr/ariskyr.github.io#guards">Read what stays private</a>
         </div>
         <div class="frame frame--split hl-frame span-6 start-7">
+          <ul class="dg-fb" aria-hidden="true"><li>Home server</li><li>Photos</li><li>Notes</li><li>Passwords</li><li>Budget</li><li>Dashboard</li><li>Backups</li><li>Local LLM</li><li>Private network</li></ul>
           <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout":"hub","alt":"One home server runs Immich for photos, Obsidian sync for notes, Vaultwarden for passwords, Actual for the budget, a Homepage dashboard, Kopia backups, Ollama and SearXNG, reached over Tailscale.","center":{"label":"Home server","icon":"docker"},"spokes":[{"label":"Photos","icon":"ui:images"},{"label":"Notes","icon":"obsidian"},{"label":"Passwords","icon":"ui:key-round"},{"label":"Budget","icon":"ui:wallet"},{"label":"Dashboard","icon":"ui:layout-dashboard"},{"label":"Backups","icon":"ui:archive"},{"label":"Local LLM","icon":"ollama"},{"label":"Private network","icon":"tailscale"}]}</script></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section statement" id="ai" aria-labelledby="ai-h">
-    <div class="wrap">
-      <div data-moment="liquid-type" class="section-head ai-head">
-        <h2 id="ai-h" class="mo-lt__type">Built with Claude, tested by me</h2>
-        <p class="t-lead">Most code here starts as a conversation with Claude Code, Anthropic's coding agent. I decide what gets built, read every change and test it on the bench. Two scripts block anything about my job or my network from going public.</p>
-        <a class="link" href="https://github.com/ariskyr/ariskyr.github.io/tree/main/tools">Read the guard scripts</a>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="activity" aria-labelledby="activity-h">
     <div class="wrap">
@@ -385,15 +376,16 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top">Aris Kyriakopoulos</a>
-          <p class="footer__lede">Hobby projects in embedded C++, from Athens.</p>
+          <p class="footer__lede">Hobby projects in embedded C++.</p>
         </div>
         <div class="span-2 footer__col"><h3>Builds</h3><ul><li><a href="#builds">ESP32 lab</a></li><li><a href="#builds">RC car</a></li><li><a href="#builds">Drone</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#work">Firmware</a></li><li><a href="#work">Compiler</a></li><li><a href="#work">Game</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Homelab</h3><ul><li><a href="#homelab">Services</a></li><li><a href="#activity">Activity</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>This site</h3><ul><li><a href="https://github.com/ariskyr/ariskyr.github.io">Source</a></li><li><a href="#ai">How it's built</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>This site</h3><ul><li><a href="https://github.com/ariskyr/ariskyr.github.io">Source</a></li><li><a href="https://github.com/ariskyr/ariskyr.github.io#guards">Leak guards</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Aris Kyriakopoulos</span>
+        <span>Made with Claude Code</span>
         <span>Product names and logos are trademarks of their owners</span>
       </div>
     </div>

@@ -72,10 +72,6 @@
 #homelab .frame--split { min-height: 520px; }
 #homelab .dg { position: absolute; inset: 0; }
 
-/* ---- the statement */
-.ai-head { max-width: none; display: grid; gap: var(--s-6); justify-items: start; }
-.ai-head .t-lead { max-width: 62ch; }
-
 /* ---- activity: a list of commits as a window */
 .act-win { display: grid; border-radius: 10px; overflow: hidden; }
 .act-win__bar { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--u-line, rgb(255 255 255 / .08)); }
@@ -104,7 +100,7 @@
   #builds { --h: 2; }
   #work .work-row > .card.span-4 { grid-column: auto / span 6; }
   #work .work-row > .card.span-4:last-child { grid-column: 1 / -1; }
-  #work .panel { --p-h: 240px; }
+  #work .panel { --p-h: 210px; }
 }
 @media (max-width: 639px) {
   #builds { --hm: 2; }
@@ -142,3 +138,16 @@
 .hero__window > .loop-pause:focus-visible { outline-color: var(--p-bg); }
 @media (max-width: 639px) { #work .ui-code__hint { display: none; } }
 .ui-code__hint { line-height: 1.4; }
+
+/* ---- without script (or before it runs): the tools row as a wrapped row, the diagram as a list */
+.tools-marquee:not(.mo-mq) .mo-mq__track { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
+.tools-marquee:not(.mo-mq) .mo-mq__track li { padding: 6px 14px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); font-size: 14px; }
+.dg-fb { position: absolute; inset: 0; margin: 0; padding: var(--s-6); list-style: none; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px; }
+.dg-fb li { padding: 8px 14px; border-radius: 6px; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); font-size: 14px; }
+.dg-fb li:first-child { background: var(--ink); color: var(--bg); }
+.hl-frame:has(.dg-svg) .dg-fb { display: none; }
+
+/* ---- a card with a linked title is clickable all over; its own controls stay on top */
+.card h3 > a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.card button, .card .loop-pause { position: relative; z-index: 3; }
+@media (hover: hover) and (pointer: fine) { .card:has(h3 > a):hover h3 > a { text-decoration: underline; text-underline-offset: 4px; } }
