@@ -293,12 +293,12 @@
     {
       "id": "always-on-server",
       "name": "Always-on Server",
-      "status": "active",
-      "goal": "Research: move the services off the gaming PC onto 24/7 hardware. Decision first, no code yet.",
-      "next": "List the RAM, storage and uptime needs of every service",
-      "done": 0,
-      "total": 5,
-      "progress": 0,
+      "status": "paused",
+      "goal": "Research: move the services off the gaming PC onto 24/7 hardware.",
+      "next": "Buy a UPS for the gaming PC and add Pictures + Immich library to Kopia",
+      "done": 4,
+      "total": 7,
+      "progress": 57,
       "created": "2026-12-07",
       "lastWorked": "2026-12-07",
       "finished": null,
@@ -308,18 +308,26 @@
       "steps": [
         {
           "text": "List the RAM, storage and uptime needs of every service",
-          "done": false
+          "done": true
         },
         {
           "text": "Compare candidates: N100/N150 or Ryzen mini PC, NAS, used office SFF PC, Raspberry Pi 5",
-          "done": false
+          "done": true
         },
         {
           "text": "Yearly electricity cost in Greece for each",
+          "done": true
+        },
+        {
+          "text": "Decide where the local LLM stays: the gaming PC, 24/7",
+          "done": true
+        },
+        {
+          "text": "Gaming PC hardening: UPS (CyberPower CP900EPFCLCD ~€187), BIOS \"restore on AC loss\", Windows Update restart control, Docker starts without sign-in, external uptime check",
           "done": false
         },
         {
-          "text": "Decide where the local LLM stays (likely the gaming PC)",
+          "text": "Optional: internal HDD (WD Red Plus 4TB ~€244) for service data instead of the external USB drive",
           "done": false
         },
         {
@@ -328,6 +336,10 @@
         }
       ],
       "log": [
+        {
+          "date": "2026-12-07",
+          "text": "researched hardware and prices; decided to keep everything on the gaming PC for now (paused)."
+        },
         {
           "date": "2026-12-07",
           "text": "started"
