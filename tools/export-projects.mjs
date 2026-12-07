@@ -1,106 +1,106 @@
 #!/usr/bin/env node
 // Exports the project notes marked `public: true` to data/projects.json for the site.
 //
-//   node tools/export-projects.mjs --notes <folder with "Project - *.md" notes> [--out data/projects.json]
+//   node tools/export-projects.mjs --notes <folder with "Project - *.md" notes>
+//                                  [--media <folder with the pictures>] [--out data/projects.json]
 //
-// Only these fields leave the notes: name, status, the one-line goal under the title, the steps
-// (text and ticked), next, dates, the last five log lines, the chain link (`after`) and the repo
-// when that repo is public on GitHub. Never the folder, the notes section, the inventory or anything
-// else. The result is run through leak-scan before it is written: one hit and nothing is written.
+// Only the fields in tools/lib/notes.mjs leave the notes: name, status, the one-line goal, the
+// steps, next, dates, the last five log lines, `after`, the repo when it is public on GitHub, and
+// the preview pictures listed in `public-media` (only when previews are on, see lib/media.mjs).
+// The JSON is leak-scanned before it is written: one hit and nothing is written.
 
-import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync } from 'node:fs';
+import { join, dirname, extname, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { parseNote, isPublicNote, noteToProject } from './lib/notes.mjs';
+import { PREVIEWS_ENABLED, SUPPORTED, stripMetadata, imageSize } from './lib/media.mjs';
 
-const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const notesDir = arg('--notes') || process.env.PROJECT_NOTES;
 const here = dirname(fileURLToPath(import.meta.url));
-const out = arg('--out', join(here, '..', 'data', 'projects.json'));
-if (!notesDir) { console.error('export-projects: pass --notes <folder> (or set PROJECT_NOTES)'); process.exit(2); }
+const siteRoot = join(here, '..');
 
-function split(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!m) return null;
-  const props = {};
-  for (const line of m[1].split(/\r?\n/)) {
-    const kv = line.match(/^([\w-]+):\s*(.*)$/);
-    if (!kv) continue;
-    let v = kv[2].trim();
-    if (/^".*"$/.test(v)) { try { v = JSON.parse(v); } catch { v = v.slice(1, -1); } }
-    props[kv[1]] = v;
-  }
-  return { props, body: m[2] };
+function option(name, fallback) {
+  const i = process.argv.indexOf(name);
+  return i > 0 ? process.argv[i + 1] : fallback;
+}
+const notesDir = option('--notes', process.env.PROJECT_NOTES);
+const mediaDir = option('--media', process.env.PROJECT_MEDIA);
+const outFile = option('--out', join(siteRoot, 'data', 'projects.json'));
+if (!notesDir) {
+  console.error('export-projects: pass --notes <folder> (or set PROJECT_NOTES)');
+  process.exit(2);
 }
 
-// Markdown to plain words: links, wikilinks, emphasis and code marks go; the words stay.
-const plain = s => s
-  .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, (_, t) => t.replace(/^Project - /, ''))
-  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-  .replace(/[`*_]/g, '')
-  .replace(/\s+/g, ' ')
-  .trim();
-
-function section(body, name) {
-  const m = body.match(new RegExp(`^## ${name}\\s*\\r?\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, 'm'));
-  return m ? m[1] : '';
-}
-
+// Asks GitHub whether a repo link points to a public repository. Anything else counts as private.
 async function isPublicRepo(url) {
-  const m = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/?$/.exec(url || '');
-  if (!m) return false;
+  const match = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/?$/.exec(url || '');
+  if (!match) return false;
   try {
-    const r = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}`, { headers: { 'User-Agent': 'site-export' } });
-    if (!r.ok) return false;
-    return (await r.json()).private === false;
-  } catch { return false; }
+    const response = await fetch(`https://api.github.com/repos/${match[1]}/${match[2]}`, { headers: { 'User-Agent': 'site-export' } });
+    if (!response.ok) return false;
+    return (await response.json()).private === false;
+  } catch {
+    return false;
+  }
+}
+
+// Copies a project's pictures into media/<id>/ without their metadata and returns their records.
+function copyPictures(project) {
+  if (!mediaDir) throw new Error(`${project.name} lists pictures: pass --media <folder> (or set PROJECT_MEDIA)`);
+  const target = join(siteRoot, 'media', project.id);
+  rmSync(target, { recursive: true, force: true }); // stale pictures of this project go
+  mkdirSync(target, { recursive: true });
+
+  return project.media.map((entry, index) => {
+    const ext = extname(entry.file).toLowerCase();
+    if (!SUPPORTED.includes(ext)) throw new Error(`${project.name}: ${entry.file} is not JPEG or PNG`);
+    if (!entry.alt) throw new Error(`${project.name}: ${entry.file} needs alt text ("file.jpg | what it shows")`);
+    const source = join(mediaDir, entry.file);
+    if (!existsSync(source)) throw new Error(`${project.name}: ${entry.file} not found in the media folder`);
+
+    const clean = stripMetadata(readFileSync(source));
+    const { width, height } = imageSize(clean);
+    // A plain public name: the position and the extension, nothing from the original file name.
+    const fileName = `${index + 1}${ext === '.jpeg' ? '.jpg' : ext}`;
+    writeFileSync(join(target, fileName), clean);
+    return { src: `media/${project.id}/${fileName}`, alt: entry.alt, width, height };
+  });
 }
 
 const projects = [];
 for (const file of readdirSync(notesDir).filter(f => /^Project - .+\.md$/.test(f)).sort()) {
-  const note = split(readFileSync(join(notesDir, file), 'utf8'));
-  if (!note || String(note.props.public) !== 'true') continue;
-  const { props, body } = note;
-  const name = file.replace(/^Project - /, '').replace(/\.md$/, '');
-  const goal = plain((body.match(/^# .+\r?\n([^\n#][^\n]*)/m) || [])[1] || '');
-  const steps = [...section(body, 'Steps').matchAll(/^- \[( |x)\] (.+)$/gm)].map(s => ({ text: plain(s[2]), done: s[1] === 'x' }));
-  const log = [...section(body, 'Log').matchAll(/^- (\d{4}-\d{2}-\d{2}): (.+)$/gm)].map(l => ({ date: l[1], text: plain(l[2]) })).slice(-5).reverse();
-  const done = steps.filter(s => s.done).length;
-  const progress = props.progress !== undefined && props.progress !== '' ? Number(props.progress)
-    : steps.length ? Math.round(100 * done / steps.length) : 0;
-  projects.push({
-    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-    name,
-    status: props.status || 'idea',
-    goal,
-    next: plain(props.next || ''),
-    done, total: steps.length, progress,
-    created: props.created || null,
-    lastWorked: props['last-worked'] || null,
-    finished: props.finished || null,
-    after: props.after ? plain(props.after) : null,
-    order: props['public-order'] ? Number(props['public-order']) : 99,
-    repo: (await isPublicRepo(props.repo)) ? props.repo : null,
-    steps,
-    log,
-  });
+  const note = parseNote(readFileSync(join(notesDir, file), 'utf8'));
+  if (!isPublicNote(note)) continue;
+  const project = noteToProject(file, note, { repoIsPublic: await isPublicRepo(note.props.repo) });
+
+  if (project.media.length && !PREVIEWS_ENABLED) {
+    console.log(`export-projects: ${project.name} lists ${project.media.length} picture(s); previews are off, so none are copied`);
+    project.media = [];
+  } else if (project.media.length) {
+    project.media = copyPictures(project);
+  }
+  projects.push(project);
 }
 projects.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 
 const json = JSON.stringify({ updated: new Date().toISOString().slice(0, 10), projects }, null, 2) + '\n';
 
-// Scan before writing.
-const tmp = mkdtempSync(join(tmpdir(), 'export-'));
-const probe = join(tmp, 'projects.json');
+// Scan before writing: the JSON goes to a temporary file, leak-scan checks it, and only a clean
+// result replaces data/projects.json.
+const tempDir = mkdtempSync(join(tmpdir(), 'export-'));
+const probe = join(tempDir, 'projects.json');
 writeFileSync(probe, json);
+let scanPassed = true;
 try {
   execFileSync(process.execPath, [join(here, 'leak-scan.mjs'), probe], { stdio: 'inherit' });
 } catch {
-  console.error('export-projects: the export would leak (lines above refer to the JSON). Fix the project notes; nothing was written.');
-  rmSync(tmp, { recursive: true, force: true });
+  scanPassed = false;
+}
+rmSync(tempDir, { recursive: true, force: true });
+if (!scanPassed) {
+  console.error('export-projects: the export would leak (the lines above refer to the JSON). Fix the project notes; nothing was written.');
   process.exit(1);
 }
-rmSync(tmp, { recursive: true, force: true });
-writeFileSync(out, json);
-console.log(`export-projects: ${projects.length} public project(s) -> ${out}`);
+writeFileSync(outFile, json);
+console.log(`export-projects: ${projects.length} public project(s) -> ${outFile}`);

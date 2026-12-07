@@ -157,3 +157,9 @@
 .site-foot p { margin: 0; }
 .site-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 639px) { .site-foot { padding-bottom: calc(var(--s-6) + 88px); } }
+
+/* ---- preview pictures in a build card (off until tools/lib/media.mjs turns them on).
+   A row the visitor scrolls sideways; each picture snaps to the left edge. No autoplay. */
+.shots { position: absolute; inset: 0; display: flex; gap: 12px; padding: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.shots img { flex: none; height: 100%; width: auto; max-width: 85%; object-fit: cover; border-radius: 8px; scroll-snap-align: start; }
+.shots:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }

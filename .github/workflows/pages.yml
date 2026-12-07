@@ -13,20 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  scan:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # The tests use their own made-up denylist, never the secret.
+      - run: node --test tests/
       # Fails closed: without the denylist secret the scan exits non-zero and nothing deploys.
       - run: node tools/leak-scan.mjs --all
         env:
           LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
 
   deploy:
-    needs: scan
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       pages: write

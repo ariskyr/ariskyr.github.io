@@ -1,0 +1,9 @@
+{
+  "name": "ariskyr.github.io",
+  "private": true,
+  "description": "Personal site. No dependencies: the tools and tests use Node 22+ only.",
+  "scripts": {
+    "test": "node --test tests/",
+    "scan": "node tools/leak-scan.mjs --all"
+  }
+}

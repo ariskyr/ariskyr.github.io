@@ -17,6 +17,31 @@ node tools/build.mjs                                                 # fills ind
 Only notes marked `public: true` are exported, and only the fields `export-projects.mjs`
 whitelists. The export is leak-scanned before it is written.
 
+## Tests
+
+```sh
+npm test          # or: node --test tests/
+```
+
+No dependencies; Node 22+ only. CI runs the tests and the leak scan before every deploy, and a
+failure stops the deploy. The tests cover the leak rules, the export (only public notes and
+fields), the HTML fragments, and the picture metadata stripping.
+
+## Preview pictures (off for now)
+
+A project note can list pictures for its build card:
+
+```yaml
+public-media:
+  - board.jpg | The ESP32 on the bench
+```
+
+The text after `|` is the alt text. While `PREVIEWS_ENABLED` in `tools/lib/media.mjs` is
+false, nothing is copied and the cards keep their checklists. When it is true, the export copies
+each picture from `--media <folder>` into `media/<project>/`, removing its metadata (GPS,
+camera, time) first, and the card shows a strip of pictures you scroll sideways. JPEG and PNG
+only; save them upright, because stripping also drops the rotation flag.
+
 ## Guards
 
 Nothing about my job and nothing that identifies my home setup goes public.

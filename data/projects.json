@@ -75,7 +75,8 @@
           "date": "2026-12-07",
           "text": "created; inventory from photos and the order list."
         }
-      ]
+      ],
+      "media": []
     },
     {
       "id": "rc-car-mapper",
@@ -119,7 +120,8 @@
           "date": "2026-12-07",
           "text": "created from the claude.ai ideas list."
         }
-      ]
+      ],
+      "media": []
     },
     {
       "id": "indoor-drone",
@@ -159,7 +161,8 @@
           "date": "2026-12-07",
           "text": "created from the claude.ai ideas list."
         }
-      ]
+      ],
+      "media": []
     },
     {
       "id": "projects-tracker",
@@ -235,7 +238,8 @@
           "date": "2026-12-07",
           "text": "designed (notes as source of truth, check-in card, pin/start/shelve); notes and index created."
         }
-      ]
+      ],
+      "media": []
     },
     {
       "id": "homepage-dashboard",
@@ -283,7 +287,8 @@
           "date": "2026-12-07",
           "text": "created from the claude.ai ideas list; marked done."
         }
-      ]
+      ],
+      "media": []
     },
     {
       "id": "always-on-server",
@@ -327,7 +332,8 @@
           "date": "2026-12-07",
           "text": "created from the claude.ai ideas list."
         }
-      ]
+      ],
+      "media": []
     }
   ]
 }
