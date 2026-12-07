@@ -145,3 +145,22 @@ export function fillMarker(html, name, body) {
   if (!filled) throw new Error(`marker gen:${name} missing in index.html`);
   return result + rest;
 }
+
+// Fills every generated part of the page from the project data and, when given, the repository
+// list (null keeps the activity rows the page already has). build.mjs and preview-project.mjs
+// both use it, so the preview is the page the build would write.
+export function fillPage(html, data, repos) {
+  const projects = data.projects;
+  const open = openProject(projects);
+  html = fillMarker(html, 'pill', pill(open));
+  html = fillMarker(html, 'hero-list', heroList(projects, open));
+  html = fillMarker(html, 'hero-open', heroOpen(open));
+  html = fillMarker(html, 'builds', buildCards(projects, data.updated));
+  html = fillMarker(html, 'updated', updatedDate(data.updated));
+  if (repos) {
+    html = fillMarker(html, 'activity', repos.map(activityRow).join('') + '\n            ');
+    // site.js refreshes the list in the browser, but only ever shows the repos named here.
+    html = html.replace(/data-repos="[^"]*"/, `data-repos="${esc(repos.map(r => r.repo).join(' '))}"`);
+  }
+  return html;
+}

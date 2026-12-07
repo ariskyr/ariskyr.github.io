@@ -17,6 +17,16 @@ node tools/build.mjs                                                 # fills ind
 Only notes marked `public: true` are exported, and only the fields `export-projects.mjs`
 whitelists. The export is leak-scanned before it is written.
 
+## Preview a project before it goes public
+
+```sh
+node tools/preview-project.mjs "RC Car Mapper" --notes <folder>   # add --no-serve for the text only
+```
+
+Prints exactly what the note would publish, leak-scans that data and the page built with it,
+then serves that page on this machine only (port 8766) and opens it. The note counts as public for this
+run only; nothing in the repo is written or pushed.
+
 ## Tests
 
 ```sh
@@ -25,7 +35,7 @@ npm test          # or: node --test "tests/*.test.mjs"
 
 No dependencies; Node 22+ only. CI runs the tests and the leak scan before every deploy, and a
 failure stops the deploy. The tests cover the leak rules, the export (only public notes and
-fields), the HTML fragments, and the picture metadata stripping.
+fields), the publish preview, the HTML fragments, and the picture metadata stripping.
 
 ## Preview pictures (off for now)
 

@@ -16,6 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseNote, isPublicNote, noteToProject } from './lib/notes.mjs';
 import { PREVIEWS_ENABLED, SUPPORTED, stripMetadata, imageSize } from './lib/media.mjs';
+import { isPublicRepo } from './lib/github.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const siteRoot = join(here, '..');
@@ -30,19 +31,6 @@ const outFile = option('--out', join(siteRoot, 'data', 'projects.json'));
 if (!notesDir) {
   console.error('export-projects: pass --notes <folder> (or set PROJECT_NOTES)');
   process.exit(2);
-}
-
-// Asks GitHub whether a repo link points to a public repository. Anything else counts as private.
-async function isPublicRepo(url) {
-  const match = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/?$/.exec(url || '');
-  if (!match) return false;
-  try {
-    const response = await fetch(`https://api.github.com/repos/${match[1]}/${match[2]}`, { headers: { 'User-Agent': 'site-export' } });
-    if (!response.ok) return false;
-    return (await response.json()).private === false;
-  } catch {
-    return false;
-  }
 }
 
 // Copies a project's pictures into media/<id>/ without their metadata and returns their records.
