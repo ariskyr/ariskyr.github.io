@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
       # The tests use their own made-up denylist, never the secret.
-      - run: node --test tests/
+      - run: node --test "tests/*.test.mjs"
       # Fails closed: without the denylist secret the scan exits non-zero and nothing deploys.
       - run: node tools/leak-scan.mjs --all
         env:

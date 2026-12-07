@@ -20,7 +20,7 @@ whitelists. The export is leak-scanned before it is written.
 ## Tests
 
 ```sh
-npm test          # or: node --test tests/
+npm test          # or: node --test "tests/*.test.mjs"
 ```
 
 No dependencies; Node 22+ only. CI runs the tests and the leak scan before every deploy, and a
