@@ -163,3 +163,85 @@
 .shots { position: absolute; inset: 0; display: flex; gap: 12px; padding: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
 .shots img { flex: none; height: 100%; width: auto; max-width: 85%; object-fit: cover; border-radius: 8px; scroll-snap-align: start; }
 .shots:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+
+/* ---- the game section: a screenshot with its code beside it; the X-ray draws what the code does.
+   game.js adds .is-ready (steps hide until on), .is-xray (running), .is-on and .is-mark per step. */
+.xr__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); flex-wrap: wrap; }
+.xr__tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.xr__tab, .xr__toggle { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  background: transparent; color: var(--muted); font: 500 14px/1 var(--font-text); cursor: pointer;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease); }
+.xr__tab[aria-selected="true"] { background: var(--p-ink); border-color: var(--p-ink); color: var(--p-bg); }
+.xr__toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.xr__toggle::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transition: background-color 160ms var(--ease); }
+.xr__toggle[aria-pressed="true"] { border-color: var(--action); }
+.xr__toggle[aria-pressed="true"]::before, .xr.is-xray .xr__toggle::before { background: var(--action); }
+.xr__tab:active, .xr__toggle:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .xr__tab:not([aria-selected="true"]):hover, .xr__toggle:hover { color: var(--ink); border-color: color-mix(in oklab, var(--ink) 32%, transparent); } }
+.xr__tab:focus-visible, .xr__toggle:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+.xr__panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; }
+.xr__panel[hidden] { display: none; }
+.xr__shot { position: relative; border-radius: 10px; overflow: hidden; background: #000; cursor: crosshair; }
+.xr__shot img { display: block; width: 100%; height: auto; transition: filter 300ms var(--ease); }
+.xr.is-xray .xr__shot img { filter: brightness(.55) saturate(.7); }
+.xr__layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.xr__code { width: auto; }
+.xr__code .ui-code__ln { white-space: pre-wrap; padding-left: calc(56px + 4ch); text-indent: -4ch; } /* wrapped parts hang in */
+.xr__code .ui-code__ln::before { width: 40px; }
+.xr__code .ui-code__hint { height: auto; min-height: 56px; padding-block: 10px; align-items: center; }
+.game-link { margin-top: var(--s-6); }
+
+/* the hint: one sentence at a time */
+.xr__say { display: none; }
+.xr:not(.is-ready) .xr__say[data-s="0-0"], .xr__say.is-on { display: inline; }
+
+/* the overlay: hidden without script; each part fades in on its step, lines draw in */
+.xr:not(.is-ready) .xr__layer { display: none; }
+.xr__layer [data-s] { opacity: 0; transition: opacity 280ms var(--ease); }
+.xr__layer [data-s].is-on { opacity: 1; }
+.xr__layer [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: opacity 280ms var(--ease), stroke-dashoffset 700ms cubic-bezier(.23, 1, .32, 1); }
+.xr__layer [pathLength].is-on { stroke-dashoffset: 0; }
+
+/* Unity's own gizmo colours: green wire, red cone, yellow ray */
+.xr-wire { fill: none; stroke: #9be37a; stroke-width: 3; }
+.xr-cone { fill: rgb(255 70 50 / .28); stroke: #ff5a40; stroke-width: 2; }
+.xr-arrow { stroke: #9be37a; stroke-width: 4; stroke-linecap: round; }
+.xr-ray { stroke: #ffd84a; stroke-width: 4; stroke-linecap: round; }
+.xr-hit { fill: #ffd84a; }
+.xr-tag rect, .xr-chip rect { fill: rgb(18 19 21 / .88); stroke: rgb(255 255 255 / .18); }
+.xr-tag text, .xr-chip text, .xr-tree text { fill: #eff0f1; font: 500 22px/1 var(--font-mono); }
+.xr-tree text { font-size: 17px; }
+.xr-chip text { font-size: 18px; }
+.xr-box { fill: rgb(255 74 31 / .14); stroke: #ff4a1f; stroke-width: 3; }
+.xr-box--next { fill: rgb(155 227 122 / .14); stroke: #9be37a; }
+.xr-link { fill: none; stroke: #ff4a1f; stroke-width: 2.5; }
+.xr-letters { fill: #eff0f1; font: 600 22px/1 var(--font-mono); }
+.xr-ticks rect { fill: #eff0f1; }
+.xr-bars .c0 { fill: #ff4a1f; } .xr-bars .c1 { fill: #ffd84a; } .xr-bars .c2 { fill: #9be37a; } .xr-bars .c3 { fill: #6fb7ff; }
+.xr-bounds { fill: rgb(155 227 122 / .08); stroke: #9be37a; stroke-width: 3; stroke-dasharray: 1; }
+.xr-target circle { fill: none; stroke: #ffd84a; stroke-width: 3; }
+.xr-target path { stroke: #ffd84a; stroke-width: 3; stroke-linecap: round; }
+.xr-path { fill: none; stroke: #ffd84a; stroke-width: 3; stroke-linecap: round; }
+.xr-tree__bg { fill: rgb(18 19 21 / .92); stroke: rgb(255 255 255 / .16); }
+.xr-tree__edge { fill: none; stroke: rgb(255 255 255 / .35); stroke-width: 2; }
+.xr-node { fill: #2a2c30; stroke: rgb(255 255 255 / .2); }
+.xr-node--comp { fill: #3a2a24; stroke: #ff4a1f; }
+.xr-state rect { stroke-width: 2; }
+.xr-state text { font-size: 18px; }
+.xr-state--ok rect { fill: rgb(155 227 122 / .18); stroke: #9be37a; }
+.xr-state--run rect { fill: rgb(255 216 74 / .18); stroke: #ffd84a; }
+
+@media (max-width: 1023px) { .xr__panel { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) {
+  .xr__tab, .xr__toggle { padding: 0 12px; font-size: 13px; }
+  .xr__code .ui-code__ln { padding-left: calc(40px + 4ch); padding-right: 12px; font-size: 12px; }
+  .xr__code .ui-code__ln::before { width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xr__layer [data-s], .xr__layer [pathLength], .xr__shot img { transition: none; }
+}
+/* the game section stacks taller below desktop: two screens there */
+@media (max-width: 1279px) { #game { --h: 2; } }
+@media (max-width: 639px) { #game { --hm: 2; } }
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) { #game { --h: 1; } }

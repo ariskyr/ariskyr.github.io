@@ -79,7 +79,7 @@
               <p class="t-label">Before</p>
               <a href="#work">Firmware<span>Arduino and ESP-IDF</span></a>
               <a href="#work">Compiler<span>Flex and Bison, in C</span></a>
-              <a href="#work">Game<span>A Unity platformer</span></a>
+              <a href="#game">Game<span>A Unity action RPG</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="https://github.com/ariskyr/ariskyr.github.io#guards">
               <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px">
@@ -92,6 +92,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#work">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#game">Game</a></div>
       <div class="nav__item"><a class="nav__link" href="#homelab">Homelab</a></div>
       <div class="nav__item"><a class="nav__link" href="#activity">Activity</a></div>
     </nav>
@@ -213,7 +214,7 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="work-h">Older projects on GitHub. <span class="muted">Firmware, a compiler and a game.</span></h2>
+          <h2 id="work-h">Older projects on GitHub. <span class="muted">Firmware, a compiler and a map app.</span></h2>
         </div>
         <div class="grid work-row">
           <article class="card card--row card--open span-6">
@@ -260,7 +261,7 @@
       </div>
       <div class="group">
       <div class="grid work-row">
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open span-6">
           <h3><a href="https://github.com/ariskyr/CompilerCringe_CEID">Parses a C-like language, a compiler project</a></h3>
           <p>A Flex lexer and a grammar for a small C-like language, with a hash table for symbols.</p>
           <div class="panel">
@@ -276,23 +277,7 @@
             </div></div>
           </div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3><a href="https://github.com/ariskyr/Untitled-2.5D-Platformer">Moves a Unity player through states</a></h3>
-          <p>A 2.5D platformer whose player is run by a small state machine.</p>
-          <div class="panel">
-            <div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:32px">
-              <div class="ui ui-panel ui-code code-still">
-                <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">C#</i>PlayerStateMachine2D.cs</span></div>
-                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="16"><span class="k">public void</span> <span class="f">ChangeState</span>(PlayerState2D next)</span>
-<span class="ui-code__ln" data-n="17">{</span>
-<span class="ui-code__ln" data-n="18">    CurrentState.<span class="f">Exit</span>();</span>
-<span class="ui-code__ln is-mark" data-n="19">    CurrentState = next;</span>
-<span class="ui-code__ln" data-n="20">    CurrentState.<span class="f">Enter</span>();</span></code></pre>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open span-6">
           <h3><a href="https://github.com/ariskyr/FractalAtlas">Plans a wall map you can zoom</a></h3>
           <p>A C++ and Qt app for road trips traced on a map, with photos pinned by GPS.</p>
           <div class="panel">
@@ -307,6 +292,193 @@
         <ul class="mo-mq__track"><li>C++20</li><li>C</li><li>C#</li><li>Python</li><li>TypeScript</li><li>CMake</li><li>Ninja</li><li>ESP-IDF</li><li>FreeRTOS</li><li>Arduino</li><li>Qt</li><li>Unity</li><li>Unreal</li><li>Docker</li><li>MQTT</li><li>SQLite</li><li>Flex and Bison</li></ul>
       </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="game" aria-labelledby="game-h">
+    <div class="wrap">
+      <div class="section-head game-head">
+        <h2 id="game-h">A 2.5D action RPG in Unity, my dissertation</h2>
+        <p class="t-lead">Built with a classmate in Unity and C#: 3D scenes, 2D characters, and the systems that run them. Hover a scene, or press X-ray, to see the code underneath at work.</p>
+      </div>
+
+      <!-- Four scenes. game.js switches the tabs and steps through each X-ray; without script the
+           first scene shows with its overlay and every marked line. Pictures: media/game/. -->
+      <div class="xr" data-xray>
+        <div class="xr__bar">
+          <div class="xr__tabs" role="tablist" aria-label="Game systems">
+            <button class="xr__tab" role="tab" id="xr-tab-vision" aria-controls="xr-vision" aria-selected="true">Enemy vision</button>
+            <button class="xr__tab" role="tab" id="xr-tab-voice" aria-controls="xr-voice" aria-selected="false" tabindex="-1">Voices from text</button>
+            <button class="xr__tab" role="tab" id="xr-tab-quest" aria-controls="xr-quest" aria-selected="false" tabindex="-1">Quest steps</button>
+            <button class="xr__tab" role="tab" id="xr-tab-npc" aria-controls="xr-npc" aria-selected="false" tabindex="-1">NPC behaviour</button>
+          </div>
+          <button class="xr__toggle" type="button" aria-pressed="false" data-xray-toggle>X-ray</button>
+        </div>
+
+        <!-- 1. Enemy vision: range, then cone, then a raycast (VisionSensor.cs) -->
+        <div class="xr__panel" id="xr-vision" role="tabpanel" aria-labelledby="xr-tab-vision" data-steps="3">
+          <div class="xr__shot">
+            <img src="media/game/vision.jpg" width="1355" height="763" alt="The player in a field of tall grass; a black knight with a raised sword stands to the left">
+            <svg class="xr__layer" viewBox="0 0 1355 763" aria-hidden="true">
+              <g transform="translate(250 262) scale(1 .62) translate(-250 -262)">
+                <circle class="xr-wire" data-s="1" cx="250" cy="262" r="520" pathLength="1"/>
+                <path class="xr-cone" data-s="2" d="M250 262 L770 263.8 A520 520 0 0 1 539.1 694.1 Z"/>
+              </g>
+              <line class="xr-arrow" data-s="2" x1="250" y1="262" x2="372" y2="302"/>
+              <line class="xr-ray" data-s="3" x1="250" y1="262" x2="640" y2="392" pathLength="1"/>
+              <circle class="xr-hit" data-s="3" cx="640" cy="392" r="9"/>
+              <g class="xr-tag" data-s="1" transform="translate(96 612)"><rect width="196" height="40" rx="6"/><text x="14" y="27">1 · in range</text></g>
+              <g class="xr-tag" data-s="2" transform="translate(760 300)"><rect width="268" height="40" rx="6"/><text x="14" y="27">2 · inside the cone</text></g>
+              <g class="xr-tag" data-s="3" transform="translate(560 440)"><rect width="330" height="40" rx="6"/><text x="14" y="27">3 · ray hits → seen</text></g>
+            </svg>
+          </div>
+          <div class="ui ui-panel ui-code xr__code">
+            <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">C#</i>VisionSensor.cs</span></div>
+            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="33" data-s="1-1"><span class="k">var</span> vectorToTarget = candidateTarget.transform.position - _Stats.EyeLocation;</span>
+<span class="ui-code__ln" data-n="35"><span class="c">//if out of range - cannot see</span></span>
+<span class="ui-code__ln" data-n="36" data-s="1-1"><span class="k">if</span> (vectorToTarget.sqrMagnitude &gt; (_Stats.VisionConeRange * _Stats.VisionConeRange))</span>
+<span class="ui-code__ln" data-n="37">    <span class="k">continue</span>;</span>
+<span class="ui-code__ln" data-n="41"><span class="c">//if out of vision cone - cannot see</span></span>
+<span class="ui-code__ln" data-n="42" data-s="2-2"><span class="k">if</span> (Vector3.<span class="f">Dot</span>(vectorToTarget, _Stats.EyeDirection) &lt; _Stats.CosVisionConeAngle)</span>
+<span class="ui-code__ln" data-n="43">    <span class="k">continue</span>;</span>
+<span class="ui-code__ln" data-n="45"><span class="c">//raycast is done last because its an expensive operation</span></span>
+<span class="ui-code__ln" data-n="47" data-s="3-3"><span class="k">if</span> (Physics.<span class="f">Raycast</span>(_Stats.EyeLocation, vectorToTarget, <span class="k">out</span> hitResult, …))</span>
+<span class="ui-code__ln" data-n="50" data-s="3-3">    <span class="k">if</span>&nbsp;(hitResult.collider.<wbr><span class="f">GetComponentInParent</span>&lt;DetectableTarget&gt;() == candidateTarget)</span>
+<span class="ui-code__ln" data-n="51" data-s="3-3">        _Stats.<span class="f">ReportCanSee</span>(candidateTarget);</span></code></pre>
+            <div class="ui-code__hint"><span class="ui-dot"></span>
+              <span class="xr__say" data-s="0-0">Cheapest test first, the raycast last.</span>
+              <span class="xr__say" data-s="1-1">Out of range? Compares squared lengths, so no square root.</span>
+              <span class="xr__say" data-s="2-2">Outside the cone? One dot product against the cone's cosine.</span>
+              <span class="xr__say" data-s="3-3">Only then a raycast, to check nothing blocks the view.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Voices from text: every second letter plays a clip; the letter picks clip and pitch (DialogueManager.cs) -->
+        <div class="xr__panel" id="xr-voice" role="tabpanel" aria-labelledby="xr-tab-voice" data-steps="3" hidden>
+          <div class="xr__shot">
+            <img src="media/game/voice.jpg" width="1357" height="761" alt="Inside a cottage, a villager asks the player for help in a dialogue box with yes and no choices" loading="lazy">
+            <svg class="xr__layer" viewBox="0 0 1357 761" aria-hidden="true">
+              <rect class="xr-box" data-s="1" x="404" y="586" width="550" height="26" rx="4"/>
+              <text class="xr-letters" data-s="1" y="716" text-anchor="middle"><tspan x="420.0">C</tspan><tspan x="436.2">a</tspan><tspan x="452.4">n</tspan><tspan x="484.8">y</tspan><tspan x="501.0">o</tspan><tspan x="517.2">u</tspan><tspan x="549.6">p</tspan><tspan x="565.8">l</tspan><tspan x="582.0">e</tspan><tspan x="598.2">a</tspan><tspan x="614.4">s</tspan><tspan x="630.6">e</tspan><tspan x="663.0">h</tspan><tspan x="679.2">e</tspan><tspan x="695.4">l</tspan><tspan x="711.6">p</tspan><tspan x="744.0">m</tspan><tspan x="760.2">e</tspan><tspan x="792.6">f</tspan><tspan x="808.8">i</tspan><tspan x="825.0">n</tspan><tspan x="841.2">d</tspan><tspan x="873.6">t</tspan><tspan x="889.8">h</tspan><tspan x="906.0">e</tspan><tspan x="922.2">m</tspan><tspan x="938.4">?</tspan></text>
+              <g class="xr-ticks" data-s="1-1"><rect x="416" y="672" width="8" height="18" rx="2"/><rect x="448.4" y="672" width="8" height="18" rx="2"/><rect x="480.8" y="672" width="8" height="18" rx="2"/><rect x="513.2" y="672" width="8" height="18" rx="2"/><rect x="545.6" y="672" width="8" height="18" rx="2"/><rect x="578" y="672" width="8" height="18" rx="2"/><rect x="610.4" y="672" width="8" height="18" rx="2"/><rect x="675.2" y="672" width="8" height="18" rx="2"/><rect x="707.6" y="672" width="8" height="18" rx="2"/><rect x="740" y="672" width="8" height="18" rx="2"/><rect x="804.8" y="672" width="8" height="18" rx="2"/><rect x="837.2" y="672" width="8" height="18" rx="2"/><rect x="869.6" y="672" width="8" height="18" rx="2"/><rect x="902" y="672" width="8" height="18" rx="2"/><rect x="934.4" y="672" width="8" height="18" rx="2"/></g>
+              <!-- clip index and pitch, from (letter | letter << 16) as the game computes them (4 clips, pitch 0.90-1.30) -->
+              <g class="xr-bars" data-s="2"><rect class="c3" x="416" y="653" width="8" height="37" rx="2"/><rect class="c2" x="448.4" y="640" width="8" height="50" rx="2"/><rect class="c1" x="480.8" y="656" width="8" height="34" rx="2"/><rect class="c1" x="513.2" y="641" width="8" height="49" rx="2"/><rect class="c0" x="545.6" y="647" width="8" height="43" rx="2"/><rect class="c1" x="578" y="632" width="8" height="58" rx="2"/><rect class="c3" x="610.4" y="634" width="8" height="56" rx="2"/><rect class="c1" x="675.2" y="632" width="8" height="58" rx="2"/><rect class="c0" x="707.6" y="647" width="8" height="43" rx="2"/><rect class="c1" x="740" y="660" width="8" height="30" rx="2"/><rect class="c1" x="804.8" y="646" width="8" height="44" rx="2"/><rect class="c0" x="837.2" y="652" width="8" height="38" rx="2"/><rect class="c0" x="869.6" y="662" width="8" height="28" rx="2"/><rect class="c1" x="902" y="632" width="8" height="58" rx="2"/><rect class="c3" x="934.4" y="639" width="8" height="51" rx="2"/></g>
+              <g class="xr-tag" data-s="1" transform="translate(404 536)"><rect width="300" height="40" rx="6"/><text x="14" y="27">1 · every 2nd letter</text></g>
+              <g class="xr-tag" data-s="2" transform="translate(724 536)"><rect width="330" height="40" rx="6"/><text x="14" y="27">2 · letter → clip, pitch</text></g>
+              <g class="xr-tag" data-s="3" transform="translate(964 650)"><rect width="250" height="40" rx="6"/><text x="14" y="27">3 · PlayOneShot</text></g>
+            </svg>
+          </div>
+          <div class="ui ui-panel ui-code xr__code">
+            <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">C#</i>DialogueManager.cs</span></div>
+            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="333" data-s="1-1"><span class="k">if</span> (currentDisplayedCharacterCount % frequencyLevel == <span class="n">0</span>)</span>
+<span class="ui-code__ln" data-n="341"><span class="k">if</span> (makePredictable)</span>
+<span class="ui-code__ln" data-n="343" data-s="2-2"><span class="k">int</span> hashCode = currentCharacter.<span class="f">GetHashCode</span>();</span>
+<span class="ui-code__ln" data-n="344" data-s="2-2"><span class="k">int</span> predictableIndex = hashCode % dialogueTypingSoundClips.Length;</span>
+<span class="ui-code__ln" data-n="345" data-s="2-2">soundClip = dialogueTypingSoundClips<span>[</span>predictableIndex];</span>
+<span class="ui-code__ln" data-n="352" data-s="2-2"><span class="k">int</span> predicateblePitchInt = (hashCode % pitchRangeInt) + minPitchInt;</span>
+<span class="ui-code__ln" data-n="353" data-s="2-2"><span class="k">float</span> predictablePitch = predicateblePitchInt / <span class="n">100f</span>;</span>
+<span class="ui-code__ln" data-n="354" data-s="2-2">audioSource.pitch = predictablePitch;</span>
+<span class="ui-code__ln" data-n="369" data-s="3-3">audioSource.<span class="f">PlayOneShot</span>(soundClip);</span></code></pre>
+            <div class="ui-code__hint"><span class="ui-dot"></span>
+              <span class="xr__say" data-s="0-0">Characters talk in short blips, like the old games.</span>
+              <span class="xr__say" data-s="1-1">A blip on every second letter keeps it from getting noisy.</span>
+              <span class="xr__say" data-s="2-2">The letter's hash picks the clip and pitch: same line, same voice.</span>
+              <span class="xr__say" data-s="3-3">Each blip plays once over the typing text.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Quest steps: an event finishes the step, the log updates (KillKnightQuestStep.cs) -->
+        <div class="xr__panel" id="xr-quest" role="tabpanel" aria-labelledby="xr-tab-quest" data-steps="4" hidden>
+          <div class="xr__shot">
+            <img src="media/game/quest.jpg" width="893" height="528" alt="The quest log open over the field: the knight is crossed out as defeated, the next step is to recover a chalice" loading="lazy">
+            <svg class="xr__layer" viewBox="0 0 893 528" aria-hidden="true">
+              <g class="xr-chip" data-s="1" transform="translate(24 366)"><rect width="250" height="34" rx="6"/><text x="12" y="23">onKnightKilled(name)</text></g>
+              <g class="xr-chip" data-s="2" transform="translate(300 366)"><rect width="250" height="34" rx="6"/><text x="12" y="23">knightKilled = true</text></g>
+              <g class="xr-chip" data-s="3" transform="translate(24 440)"><rect width="250" height="34" rx="6"/><text x="12" y="23">ChangeState("1", …)</text></g>
+              <g class="xr-chip" data-s="4" transform="translate(300 440)"><rect width="250" height="34" rx="6"/><text x="12" y="23">AdvanceQuest(questId)</text></g>
+              <path class="xr-link" data-s="2" d="M274 383 H300" pathLength="1"/>
+              <path class="xr-link" data-s="3" d="M425 400 V420 H149 V440" pathLength="1"/>
+              <rect class="xr-box" data-s="3" x="258" y="100" width="192" height="24" rx="4"/>
+              <path class="xr-link" data-s="3" d="M149 440 V250 H252 V112 H258" pathLength="1"/>
+              <rect class="xr-box xr-box--next" data-s="4" x="258" y="121" width="172" height="22" rx="4"/>
+              <path class="xr-link" data-s="4" d="M550 457 H585 V132 H430" pathLength="1"/>
+            </svg>
+          </div>
+          <div class="ui ui-panel ui-code xr__code">
+            <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">C#</i>KillKnightQuestStep.cs</span></div>
+            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="10" data-s="1-1">GameEventsManager.Instance.miscEvents.onKnightKilled += OnKnightKilled;</span>
+<span class="ui-code__ln" data-n="14" data-s="1-1"><span class="k">private void</span> <span class="f">OnKnightKilled</span>(<span class="k">string</span> knight_name)</span>
+<span class="ui-code__ln" data-n="16" data-s="2-2">    <span class="k">if</span> (!knightKilled &amp;&amp; <span class="f">IsTargetKnight</span>(knight_name))</span>
+<span class="ui-code__ln" data-n="18" data-s="2-2">        knightKilled = <span class="k">true</span>;</span>
+<span class="ui-code__ln" data-n="19">        <span class="f">UpdateState</span>();</span>
+<span class="ui-code__ln" data-n="20" data-s="4-4">        <span class="f">FinishQuestStep</span>();</span>
+<span class="ui-code__ln" data-n="40" data-s="3-3"><span class="k">string</span> status = knightKilled ?</span>
+<span class="ui-code__ln" data-n="41" data-s="3-3">    $<span class="c">"{knightName} defeated"</span> :</span>
+<span class="ui-code__ln" data-n="42" data-s="3-3">    $<span class="c">"Slay {knightName}"</span>;</span>
+<span class="ui-code__ln" data-n="43" data-s="3-3"><span class="f">ChangeState</span>(state, status);</span></code></pre>
+            <div class="ui-code__hint"><span class="ui-dot"></span>
+              <span class="xr__say" data-s="0-0">Steps listen for game events; nothing polls.</span>
+              <span class="xr__say" data-s="1-1">The step subscribes to the knight's death event.</span>
+              <span class="xr__say" data-s="2-2">Only the right knight counts, and only once.</span>
+              <span class="xr__say" data-s="3-3">The new status is what the quest log shows, crossed out.</span>
+              <span class="xr__say" data-s="4-4">Finishing the step moves the quest to its next one.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. NPC behaviour: a Sequencer runs its children in order (Sequencer.cs) -->
+        <div class="xr__panel" id="xr-npc" role="tabpanel" aria-labelledby="xr-tab-npc" data-steps="4" hidden>
+          <div class="xr__shot">
+            <img src="media/game/npc.jpg" width="1354" height="758" alt="The player in a village field near a cottage, with two villagers walking about" loading="lazy">
+            <svg class="xr__layer" viewBox="0 0 1354 758" aria-hidden="true">
+              <path class="xr-bounds" data-s="1" d="M600 60 H1190 L1330 600 H470 Z" pathLength="1"/>
+              <g class="xr-target" data-s="1"><circle cx="830" cy="470" r="22"/><path d="M816 456 l28 28 M844 456 l-28 28"/></g>
+              <path class="xr-path" data-s="2" d="M1045 335 C 990 420, 900 470, 830 470" pathLength="1"/>
+              <line class="xr-arrow" data-s="2" x1="1045" y1="320" x2="975" y2="372"/>
+              <g class="xr-tree" data-s="1" transform="translate(40 478)">
+                <rect class="xr-tree__bg" width="470" height="250" rx="10"/>
+                <g transform="translate(18 18)"><rect class="xr-node xr-node--comp" width="150" height="36" rx="5"/><text x="12" y="24">Sequencer</text></g>
+                <path class="xr-tree__edge" d="M38 54 V214 M38 90 H56 M38 146 H56 M38 202 H56"/>
+                <g transform="translate(56 72)"><rect class="xr-node" width="262" height="36" rx="5"/><text x="12" y="24">RandomPositionInBounds</text></g>
+                <g transform="translate(56 128)"><rect class="xr-node" width="262" height="36" rx="5"/><text x="12" y="24">MoveToPositionAnimator</text></g>
+                <g transform="translate(56 184)"><rect class="xr-node" width="262" height="36" rx="5"/><text x="12" y="24">Wait</text></g>
+                <g class="xr-state xr-state--ok" data-s="1" transform="translate(330 72)"><rect width="120" height="36" rx="18"/><text x="60" y="24" text-anchor="middle">Success</text></g>
+                <g class="xr-state xr-state--run" data-s="2-2" transform="translate(330 128)"><rect width="120" height="36" rx="18"/><text x="60" y="24" text-anchor="middle">Running</text></g>
+                <g class="xr-state xr-state--ok" data-s="3" transform="translate(330 128)"><rect width="120" height="36" rx="18"/><text x="60" y="24" text-anchor="middle">Success</text></g>
+                <g class="xr-state xr-state--run" data-s="3-3" transform="translate(330 184)"><rect width="120" height="36" rx="18"/><text x="60" y="24" text-anchor="middle">Running</text></g>
+                <g class="xr-state xr-state--ok" data-s="4" transform="translate(330 184)"><rect width="120" height="36" rx="18"/><text x="60" y="24" text-anchor="middle">Success</text></g>
+                <g class="xr-state xr-state--ok" data-s="4" transform="translate(180 18)"><rect width="120" height="36" rx="18"/><text x="60" y="24" text-anchor="middle">Success</text></g>
+              </g>
+            </svg>
+          </div>
+          <div class="ui ui-panel ui-code xr__code">
+            <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">C#</i>Sequencer.cs</span></div>
+            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="16"><span class="k">protected override</span> State <span class="f">OnUpdate</span>() {</span>
+<span class="ui-code__ln" data-n="17" data-s="1-3">    <span class="k">for</span> (<span class="k">int</span> i = current; i &lt; children.Count; ++i) {</span>
+<span class="ui-code__ln" data-n="18">        current = i;</span>
+<span class="ui-code__ln" data-n="19">        <span class="k">var</span> child = children<span>[</span>current];</span>
+<span class="ui-code__ln" data-n="21" data-s="1-3">        <span class="k">switch</span> (child.<span class="f">Update</span>()) {</span>
+<span class="ui-code__ln" data-n="22" data-s="2-2">            <span class="k">case</span> State.Running:</span>
+<span class="ui-code__ln" data-n="23" data-s="2-2">                <span class="k">return</span> State.Running;</span>
+<span class="ui-code__ln" data-n="24">            <span class="k">case</span> State.Failure:</span>
+<span class="ui-code__ln" data-n="25">                <span class="k">return</span> State.Failure;</span>
+<span class="ui-code__ln" data-n="26" data-s="1-1 3-3">            <span class="k">case</span> State.Success:</span>
+<span class="ui-code__ln" data-n="27" data-s="1-1 3-3">                <span class="k">continue</span>;</span>
+<span class="ui-code__ln" data-n="31" data-s="4-4">    <span class="k">return</span> State.Success;</span></code></pre>
+            <div class="ui-code__hint"><span class="ui-dot"></span>
+              <span class="xr__say" data-s="0-0">Villagers wander on a behaviour tree, drawn in my own node editor.</span>
+              <span class="xr__say" data-s="1-1">Pick a random spot inside the village bounds: done at once.</span>
+              <span class="xr__say" data-s="2-2">Walking there takes frames, so the tree returns Running.</span>
+              <span class="xr__say" data-s="3-3">Arrived: the walk succeeds and the wait begins.</span>
+              <span class="xr__say" data-s="4-4">Every child succeeded, so the sequence succeeds and repeats.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="link game-link" href="https://github.com/ariskyr/Untitled-2.5D-Platformer">See the game's source</a>
     </div>
   </section>
 
@@ -375,5 +547,6 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="site.js"></script>
+<script type="module" src="game.js"></script>
 </body>
 </html>
