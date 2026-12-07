@@ -44,8 +44,6 @@ only; save them upright, because stripping also drops the rotation flag.
 
 ## Guards
 
-Nothing about my job and nothing that identifies my home setup goes public.
-
 - `tools/leak-scan.mjs` checks every staged file (`.githooks/pre-commit`; enable with
   `git config core.hooksPath .githooks`) and every tracked file in CI before deploy.
 - It uses generic patterns (IP addresses, local paths, hosts with ports, emails, key formats)

@@ -84,7 +84,16 @@ for (const file of readdirSync(notesDir).filter(f => /^Project - .+\.md$/.test(f
 }
 projects.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 
-const json = JSON.stringify({ updated: new Date().toISOString().slice(0, 10), projects }, null, 2) + '\n';
+// The date shown on the site is the last day the public data changed, not the last export, so an
+// hourly export of unchanged notes produces the same file (and the publish script commits nothing).
+function updatedDate() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (!existsSync(outFile)) return today;
+  const previous = JSON.parse(readFileSync(outFile, 'utf8'));
+  return JSON.stringify(previous.projects) === JSON.stringify(projects) ? previous.updated : today;
+}
+
+const json = JSON.stringify({ updated: updatedDate(), projects }, null, 2) + '\n';
 
 // Scan before writing: the JSON goes to a temporary file, leak-scan checks it, and only a clean
 // result replaces data/projects.json.
