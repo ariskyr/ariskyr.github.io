@@ -141,3 +141,4 @@
 @media (max-width: 639px) { .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; } }
 .hero__window > .loop-pause:focus-visible { outline-color: var(--p-bg); }
 @media (max-width: 639px) { #work .ui-code__hint { display: none; } }
+.ui-code__hint { line-height: 1.4; }
