@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit that would publish work details, home-setup details or private contact data.
+# Enabled with: git config core.hooksPath .githooks
+exec node tools/leak-scan.mjs --staged

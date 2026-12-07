@@ -1,0 +1,333 @@
+{
+  "updated": "2026-12-07",
+  "projects": [
+    {
+      "id": "esp32-component-lab",
+      "name": "ESP32 Component Lab",
+      "status": "active",
+      "goal": "Learn low-level C++ on the ESP32 by testing every component I own, one at a time, and writing down how each is wired. First of three: Lab → RC Car Mapper → Indoor Drone.",
+      "next": "Separate the ESP32-CAM from the programmer and flash a hello-world with OTA",
+      "done": 1,
+      "total": 13,
+      "progress": 8,
+      "created": "2026-12-07",
+      "lastWorked": "2026-12-07",
+      "finished": null,
+      "after": null,
+      "order": 1,
+      "repo": "https://github.com/ariskyr/Small-Brother-Cam",
+      "steps": [
+        {
+          "text": "Inventory parts (photos + order list, Dec 2026)",
+          "done": true
+        },
+        {
+          "text": "Separate the ESP32-CAM from the programmer and flash a hello-world with OTA",
+          "done": false
+        },
+        {
+          "text": "Check the breadboard power rails (split in the middle?) and set the power module to 5V",
+          "done": false
+        },
+        {
+          "text": "Camera: stream to a browser over Wi-Fi",
+          "done": false
+        },
+        {
+          "text": "Buy an ESP32 DevKit (30-pin, narrow) for the rest of the lab",
+          "done": false
+        },
+        {
+          "text": "RGB LED (PWM colours)",
+          "done": false
+        },
+        {
+          "text": "Light sensor (ADC reading)",
+          "done": false
+        },
+        {
+          "text": "PIR motion sensor (interrupt)",
+          "done": false
+        },
+        {
+          "text": "IR LED + receiver (send/receive a remote code)",
+          "done": false
+        },
+        {
+          "text": "BS170 MOSFET switching a higher-current load",
+          "done": false
+        },
+        {
+          "text": "LM386 + speaker (tone from PWM via RC filter)",
+          "done": false
+        },
+        {
+          "text": "Identify HR0324-6",
+          "done": false
+        },
+        {
+          "text": "Wiring notes for each part (pins, resistors, gotchas)",
+          "done": false
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-07",
+          "text": "created; inventory from photos and the order list."
+        }
+      ]
+    },
+    {
+      "id": "rc-car-mapper",
+      "name": "RC Car Mapper",
+      "status": "idea",
+      "goal": "Mount the ESP32-CAM on my small RC car, drive it over Wi-Fi and map the house. Second of three: ESP32 Component Lab → RC Car → Indoor Drone.",
+      "next": "Inspect the RC car's motor, driver and battery",
+      "done": 0,
+      "total": 5,
+      "progress": 0,
+      "created": "2026-12-07",
+      "lastWorked": null,
+      "finished": null,
+      "after": "ESP32 Component Lab",
+      "order": 2,
+      "repo": null,
+      "steps": [
+        {
+          "text": "Inspect the RC car's motor, driver and battery",
+          "done": false
+        },
+        {
+          "text": "Motor driver + battery → 5V (LM2596) for the ESP32",
+          "done": false
+        },
+        {
+          "text": "Drive it over Wi-Fi from a browser",
+          "done": false
+        },
+        {
+          "text": "Stream video and telemetry to the self-hosted setup (MQTT over Tailscale)",
+          "done": false
+        },
+        {
+          "text": "Map the house (start simple: camera + odometry)",
+          "done": false
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-07",
+          "text": "created from the claude.ai ideas list."
+        }
+      ]
+    },
+    {
+      "id": "indoor-drone",
+      "name": "Indoor Drone",
+      "status": "idea",
+      "goal": "My own drone that navigates and maps indoor spaces by itself. Third of three: ESP32 Component Lab → RC Car Mapper → Drone.",
+      "next": "Research frames and flight controllers for a small indoor drone",
+      "done": 0,
+      "total": 4,
+      "progress": 0,
+      "created": "2026-12-07",
+      "lastWorked": null,
+      "finished": null,
+      "after": "RC Car Mapper",
+      "order": 3,
+      "repo": null,
+      "steps": [
+        {
+          "text": "Research frames and flight controllers for a small indoor drone",
+          "done": false
+        },
+        {
+          "text": "Decide what runs on the drone vs on the server",
+          "done": false
+        },
+        {
+          "text": "Manual flight first",
+          "done": false
+        },
+        {
+          "text": "Autonomous indoor navigation and mapping",
+          "done": false
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-07",
+          "text": "created from the claude.ai ideas list."
+        }
+      ]
+    },
+    {
+      "id": "projects-tracker",
+      "name": "Projects Tracker",
+      "status": "active",
+      "goal": "One minimal line per project on Homepage (progress, time since last touched, next step), plus a check-in card. Project notes are the source of truth.",
+      "next": "Use it for a week, then adjust (stale threshold 7 days, snooze 2 days)",
+      "done": 8,
+      "total": 9,
+      "progress": 89,
+      "created": "2026-12-07",
+      "lastWorked": "2026-12-07",
+      "finished": null,
+      "after": null,
+      "order": 4,
+      "repo": null,
+      "steps": [
+        {
+          "text": "Project notes + Projects.base index",
+          "done": true
+        },
+        {
+          "text": "Build /api/projects in homepage-stats",
+          "done": true
+        },
+        {
+          "text": "Projects card and check-in card on Homepage",
+          "done": true
+        },
+        {
+          "text": "Write API: did it (+ optional note), snooze, start, shelve, pin",
+          "done": true
+        },
+        {
+          "text": "project skill in claude-config",
+          "done": true
+        },
+        {
+          "text": "Verify on desktop and phone",
+          "done": true
+        },
+        {
+          "text": "Check that dashboard edits reach the phone through LiveSync",
+          "done": true
+        },
+        {
+          "text": "Edit from the phone in Obsidian and see it on the PC dashboard within 20 s",
+          "done": true
+        },
+        {
+          "text": "Use it for a week, then adjust (stale threshold 7 days, snooze 2 days)",
+          "done": false
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-07",
+          "text": "done: Edit from the phone in Obsidian and see it on the PC dashboard within 20 s (New test edit from phone)"
+        },
+        {
+          "date": "2026-12-07",
+          "text": "done: Check that dashboard edits reach the phone through LiveSync (Yes they did. Updated this field from phone.)"
+        },
+        {
+          "date": "2026-12-07",
+          "text": "cards, write API and project skill done; checked at desktop and phone size, design detector clean."
+        },
+        {
+          "date": "2026-12-07",
+          "text": "done: Build /api/projects in homepage-stats (API and both cards built)"
+        },
+        {
+          "date": "2026-12-07",
+          "text": "designed (notes as source of truth, check-in card, pin/start/shelve); notes and index created."
+        }
+      ]
+    },
+    {
+      "id": "homepage-dashboard",
+      "name": "Homepage Dashboard",
+      "status": "done",
+      "goal": "A dark, phone-friendly dashboard with health/status for every service and one click to open each.",
+      "next": "",
+      "done": 6,
+      "total": 6,
+      "progress": 100,
+      "created": "2026-12-07",
+      "lastWorked": "2026-12-07",
+      "finished": "2026-12-07",
+      "after": null,
+      "order": 5,
+      "repo": null,
+      "steps": [
+        {
+          "text": "Pick the tool (gethomepage/Homepage)",
+          "done": true
+        },
+        {
+          "text": "Build the dashboard, stats sidecar and read-only Docker proxy",
+          "done": true
+        },
+        {
+          "text": "Design critique and fixes (Health first, phone layout, contrast)",
+          "done": true
+        },
+        {
+          "text": "Docker label discovery for link-only cards",
+          "done": true
+        },
+        {
+          "text": "Rotating background photos",
+          "done": true
+        },
+        {
+          "text": "Immich over HTTPS",
+          "done": true
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-07",
+          "text": "created from the claude.ai ideas list; marked done."
+        }
+      ]
+    },
+    {
+      "id": "always-on-server",
+      "name": "Always-on Server",
+      "status": "idea",
+      "goal": "Research: move the services off the gaming PC onto 24/7 hardware. Decision first, no code yet.",
+      "next": "List the RAM, storage and uptime needs of every service",
+      "done": 0,
+      "total": 5,
+      "progress": 0,
+      "created": "2026-12-07",
+      "lastWorked": null,
+      "finished": null,
+      "after": null,
+      "order": 6,
+      "repo": null,
+      "steps": [
+        {
+          "text": "List the RAM, storage and uptime needs of every service",
+          "done": false
+        },
+        {
+          "text": "Compare candidates: N100/N150 or Ryzen mini PC, NAS, used office SFF PC, Raspberry Pi 5",
+          "done": false
+        },
+        {
+          "text": "Yearly electricity cost in Greece for each",
+          "done": false
+        },
+        {
+          "text": "Decide where the local LLM stays (likely the gaming PC)",
+          "done": false
+        },
+        {
+          "text": "Migration plan (compose folders should move almost as-is)",
+          "done": false
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-07",
+          "text": "created from the claude.ai ideas list."
+        }
+      ]
+    }
+  ]
+}
