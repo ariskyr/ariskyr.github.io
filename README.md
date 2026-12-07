@@ -1,8 +1,7 @@
 # ariskyr.github.io
 
 My personal site: embedded C++ projects, older work, the home server in general terms and
-recent GitHub activity. Static HTML, no build step on the server. It is built with help from
-Claude Code, and the site says so.
+recent GitHub activity. Static HTML, no build step on the server.
 
 ## Run it
 
