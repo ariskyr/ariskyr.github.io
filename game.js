@@ -6,6 +6,7 @@
 //   data-s="2"       shown from step 2 on (until the X-ray stops)
 //   data-s="2-3"     shown at steps 2 and 3 only; several ranges separated by spaces
 //   step 0           means X-ray off (its hint text uses data-s="0-0")
+// A scene with two code files gives each file (and its tab) the steps it belongs to: "0-3", "4-4".
 // Code lines get .is-mark when on (the design kit's highlight); everything else gets .is-on.
 // Without script, the first scene shows as a plain picture next to its code.
 
@@ -82,6 +83,7 @@ function setUp(root) {
       panelOf(other).hidden = !selected;
     }
     panel = panelOf(tab);
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" }); // the tab row scrolls sideways on small screens
     update();
   }
 

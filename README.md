@@ -1,6 +1,6 @@
 # ariskyr.github.io
 
-My personal site: embedded C++ projects, older work, the home server in general terms and
+My personal site: hobby projects (a Unity game, embedded C++ builds, older work), the home server in general terms and
 recent GitHub activity. Static HTML, no build step on the server.
 
 ## Run it
