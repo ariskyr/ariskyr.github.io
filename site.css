@@ -151,3 +151,9 @@
 .card h3 > a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .card button, .card .loop-pause { position: relative; z-index: 3; }
 @media (hover: hover) and (pointer: fine) { .card:has(h3 > a):hover h3 > a { text-decoration: underline; text-underline-offset: 4px; } }
+
+/* ---- one slim footer line: copyright, the AI note, the source */
+.site-foot { border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); padding-block: var(--s-6); font-size: 13px; color: var(--muted); }
+.site-foot p { margin: 0; }
+.site-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 639px) { .site-foot { padding-bottom: calc(var(--s-6) + 88px); } }
