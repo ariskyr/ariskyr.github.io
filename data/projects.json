@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-18",
   "projects": [
     {
       "id": "esp32-component-lab",
@@ -169,12 +169,12 @@
       "name": "Projects Tracker",
       "status": "active",
       "goal": "One minimal line per project on Homepage (progress, time since last touched, next step), plus a check-in card. Project notes are the source of truth.",
-      "next": "Use it for a week, then adjust (stale threshold 7 days, snooze 2 days)",
-      "done": 8,
+      "next": "",
+      "done": 9,
       "total": 9,
-      "progress": 89,
+      "progress": 100,
       "created": "2026-12-07",
-      "lastWorked": "2026-12-07",
+      "lastWorked": "2026-12-18",
       "finished": null,
       "after": null,
       "order": 4,
@@ -214,10 +214,14 @@
         },
         {
           "text": "Use it for a week, then adjust (stale threshold 7 days, snooze 2 days)",
-          "done": false
+          "done": true
         }
       ],
       "log": [
+        {
+          "date": "2026-12-18",
+          "text": "done: Use it for a week, then adjust (stale threshold 7 days, snooze 2 days) (Threshold are fine, Everything works as I expect them.)"
+        },
         {
           "date": "2026-12-07",
           "text": "done: Edit from the phone in Obsidian and see it on the PC dashboard within 20 s (New test edit from phone)"
@@ -233,10 +237,6 @@
         {
           "date": "2026-12-07",
           "text": "done: Build /api/projects in homepage-stats (API and both cards built)"
-        },
-        {
-          "date": "2026-12-07",
-          "text": "designed (notes as source of truth, check-in card, pin/start/shelve); notes and index created."
         }
       ],
       "media": []
