@@ -167,7 +167,7 @@
     {
       "id": "projects-tracker",
       "name": "Projects Tracker",
-      "status": "active",
+      "status": "done",
       "goal": "One minimal line per project on Homepage (progress, time since last touched, next step), plus a check-in card. Project notes are the source of truth.",
       "next": "",
       "done": 9,
@@ -175,7 +175,7 @@
       "progress": 100,
       "created": "2026-12-07",
       "lastWorked": "2026-12-18",
-      "finished": null,
+      "finished": "2026-12-18",
       "after": null,
       "order": 4,
       "repo": null,
@@ -220,6 +220,10 @@
       "log": [
         {
           "date": "2026-12-18",
+          "text": "finished"
+        },
+        {
+          "date": "2026-12-18",
           "text": "done: Use it for a week, then adjust (stale threshold 7 days, snooze 2 days) (Threshold are fine, Everything works as I expect them.)"
         },
         {
@@ -233,10 +237,6 @@
         {
           "date": "2026-12-07",
           "text": "cards, write API and project skill done; checked at desktop and phone size, design detector clean."
-        },
-        {
-          "date": "2026-12-07",
-          "text": "done: Build /api/projects in homepage-stats (API and both cards built)"
         }
       ],
       "media": []
