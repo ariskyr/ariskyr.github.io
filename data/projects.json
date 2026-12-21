@@ -7,9 +7,9 @@
       "status": "active",
       "goal": "Learn low-level C++ on the ESP32 by testing every component I own, one at a time, and writing down how each is wired. First of three: Lab → RC Car Mapper → Indoor Drone.",
       "next": "Separate the ESP32-CAM from the programmer and flash a hello-world with OTA",
-      "done": 1,
-      "total": 13,
-      "progress": 8,
+      "done": 7,
+      "total": 19,
+      "progress": 37,
       "created": "2026-12-07",
       "lastWorked": "2026-12-21",
       "finished": null,
@@ -19,6 +19,30 @@
       "steps": [
         {
           "text": "Inventory parts (photos + order list, Dec 2026)",
+          "done": true
+        },
+        {
+          "text": "First flash: blink the onboard flash LED (Jan 2025)",
+          "done": true
+        },
+        {
+          "text": "Dim the flash LED with PWM (Jul 2025)",
+          "done": true
+        },
+        {
+          "text": "Portable dev setup: ESP-IDF v6.1.1, VS Code + clangd, setup guide for any PC",
+          "done": true
+        },
+        {
+          "text": "Reusable C++ component for the LED (pwmled: on/off, dimming, gamma correction, brightness cap)",
+          "done": true
+        },
+        {
+          "text": "On-board unit tests for pwmled",
+          "done": true
+        },
+        {
+          "text": "Python product tests that flash the firmware and check its serial log",
           "done": true
         },
         {
@@ -74,6 +98,18 @@
         {
           "date": "2026-12-21",
           "text": "dev setup moved to the main PC (ESP-IDF v6.1.1); flash LED firmware builds, flashes and runs. Repo renamed to esp32-security-cam."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "pwmled component, its on-board unit tests, and pytest product tests."
+        },
+        {
+          "date": "2026-12-14",
+          "text": "project aligned to ESP-IDF 6.0+, LED code cleaned up."
+        },
+        {
+          "date": "2026-12-10",
+          "text": "portable dev setup for ESP-IDF v6, CMake snippet generator."
         },
         {
           "date": "2026-12-07",
